@@ -1,0 +1,22 @@
+name: cun_camera
+description: CUN视觉联盟相机 - 本地滤镜相机（TrollStore 可用）
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.0.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  camera: ^0.11.0        # 相机预览/拍照
+  image: ^4.2.0          # 纯 Dart 图像处理（无JIT风险）
+  gal: ^2.3.0            # 保存到 iOS 相册
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+
+flutter:
+  uses-material-design: true
