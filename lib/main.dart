@@ -190,7 +190,7 @@ class _CameraPageState extends State<CameraPage> with WidgetsBindingObserver {
         if (mounted) {
           ScaffoldMessenger.of(context).showSnackBar(SnackBar(
             content: Text('保存失败：$e（请检查相册权限）'),
-            backgroundColor: Colors.red900,
+            backgroundColor: Colors.red.shade900,
           ));
         }
       }
@@ -203,7 +203,7 @@ class _CameraPageState extends State<CameraPage> with WidgetsBindingObserver {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(SnackBar(
           content: Text('拍照失败：$e'),
-          backgroundColor: Colors.red900,
+          backgroundColor: Colors.red.shade900,
         ));
       }
     } finally {
@@ -417,7 +417,7 @@ Uint8List _processPhoto(_ProcessArgs args) {
   if (args.preset.sharpen > 0) {
     final k = args.preset.sharpen;
     img.convolution(image,
-        kernel: [0, -k, 0, -k, 1 + 4 * k, -k, 0, -k, 0], div: 1);
+        filter: [0, -k, 0, -k, 1 + 4 * k, -k, 0, -k, 0], div: 1);
   }
   return Uint8List.fromList(img.encodeJpg(image, quality: 95));
 }
