@@ -74,11 +74,23 @@ workflows:
         script: |
           set -ex
           cd "$CM_BUILD_DIR"
-          flutter build ios --release --no-codesign
-          cd build/ios/Release-iphoneos
+          if ! flutter build ios --release --no-codesign; then
+            echo "=== flutter build failed, fallback to raw xcodebuild (no codesign) ==="
+            cd ios
+            xcodebuild -workspace Runner.xcworkspace -scheme Runner \
+              -configuration Release -sdk iphoneos \
+              -destination 'generic/platform=iOS' \
+              -derivedDataPath ../build/ios/xcb \
+              CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
+              build
+          fi
+          APP_PATH=$(find "$CM_BUILD_DIR/build" -type d -name 'Runner.app' | head -n 1)
+          test -n "$APP_PATH"
+          echo "APP_PATH=$APP_PATH"
+          cd "$(dirname "$APP_PATH")"
           rm -rf Payload
           mkdir Payload
-          cp -R Runner.app Payload/
+          cp -R "$APP_PATH" Payload/
           zip -qry CUNCamera.ipa Payload
           cp CUNCamera.ipa "$CM_BUILD_DIR/CUNCamera.ipa"
     artifacts:
